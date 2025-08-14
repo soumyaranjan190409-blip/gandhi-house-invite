@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gandhi House Invite Access</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; background:#f6fff6; min-height:100dvh; display:grid; place-items:center; margin:0 }
+    .card { width:min(560px,92%); background:white; padding:28px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,.08) }
+    h2 { margin:0 0 10px }
+    p { margin:0 0 18px }
+    input { width:100%; padding:12px 14px; font-size:16px; border:1px solid #c7d8c7; border-radius:12px; outline:none }
+    button { margin-top:12px; width:100%; padding:12px 16px; font-size:16px; border:0; border-radius:12px; background:#1f8f1f; color:white; cursor:pointer }
+    button:hover { filter:brightness(.95) }
+    #message { margin-top:16px; font-weight:600 }
+    a.join { display:inline-block; margin-top:10px; padding:10px 14px; border-radius:10px; background:#e9f7e9; text-decoration:none }
+    .error { color:#c01818 }
+    .ok { color:#167a16 }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Gandhi House Invite Access</h2>
+    <p>Enter your house name:</p>
+    <input id="house" placeholder="gandhi or gandhi house" autocomplete="off" />
+    <button id="go">Submit</button>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    const input = document.getElementById("house");
+    const msg = document.getElementById("message");
+    document.getElementById("go").addEventListener("click", check);
+    input.addEventListener("keydown", (e)=>{ if(e.key==="Enter") check(); });
+
+    function check() {
+      const text = (input.value || "").toLowerCase().replace(/\s+/g, " ").trim();
+      // Accept "gandhi" OR "gandhi house" (any spaces/case)
+      const ok = /^gandhi(?: house)?$/.test(text);
+
+      if (ok) {
+        // light obfuscation so the raw link isn't obvious in page source
+        const link = ["https://chat.whatsapp.com/","Co1EgLddgVeIdUqdSDKA3p","?mode=ac_t"].join("");
+        msg.className = "ok";
+        msg.innerHTML = ✅ Verified. <a class="join" href="${link}" target="_blank" rel="noopener">Click here to join the Gandhi House group</a>;
+      } else {
+        msg.className = "error";
+        msg.textContent = "❌ Access denied. Type exactly: gandhi or gandhi house.";
+      }
+    }
+  </script>
+</body>
+</html>
